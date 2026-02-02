@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drag and Drop Exercise</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  padding: 20px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.word-bank, .sentences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.word {
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 2px solid #4a90e2;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.blank {
+  display: inline-block;
+  min-width: 140px;
+  padding: 6px;
+  border-bottom: 3px solid #555;
+  margin: 0 5px;
+}
+
+.dropzone {
+  background: #fff;
+  border: 2px dashed #aaa;
+  border-radius: 6px;
+  padding: 6px;
+  min-height: 34px;
+}
+
+.correct {
+  border-color: green;
+  background: #e6ffe6;
+}
+
+.incorrect {
+  border-color: red;
+  background: #ffe6e6;
+}
+
+button {
+  padding: 10px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.check-btn {
+  background: #4a90e2;
+  color: white;
+}
+
+.reset-btn {
+  background: #999;
+  color: white;
+  margin-left: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Drag & Drop Vocabulary Exercise</h2>
+
+<h3>Word Bank</h3>
+<div class="word-bank" id="wordBank">
+  <div class="word" draggable="true" data-word="select">select</div>
+  <div class="word" draggable="true" data-word="scope">scope</div>
+  <div class="word" draggable="true" data-word="background">background</div>
+  <div class="word" draggable="true" data-word="articles">articles</div>
+  <div class="word" draggable="true" data-word="extracts">extracts</div>
+  <div class="word" draggable="true" data-word="terms">terms</div>
+  <div class="word" draggable="true" data-word="survey">survey</div>
+  <div class="word" draggable="true" data-word="collect">collect</div>
+  <div class="word" draggable="true" data-word="patterns">patterns</div>
+  <div class="word" draggable="true" data-word="bibliography">bibliography</div>
+</div>
+
+<h3>Complete the sentences</h3>
+<div class="sentences">
+<p>1. Students need to <span class="dropzone" data-answer="select"></span> a clear title before starting their research.</p>
+
+<p>2. The <span class="dropzone" data-answer="scope"></span> of the study should not be too wide or general.</p>
+
+<p>3. Studying the <span class="dropzone" data-answer="background"></span> helps students understand basic ideas.</p>
+
+<p>4. Journal <span class="dropzone" data-answer="articles"></span> provide academic information.</p>
+
+<p>5. Students should read book <span class="dropzone" data-answer="extracts"></span> instead of whole books.</p>
+
+<p>6. Important <span class="dropzone" data-answer="terms"></span> must be explained clearly.</p>
+
+<p>7. Many students use a <span class="dropzone" data-answer="survey"></span> to ask questions.</p>
+
+<p>8. Researchers <span class="dropzone" data-answer="collect"></span> data from participants.</p>
+
+<p>9. During analysis, students look for <span class="dropzone" data-answer="patterns"></span>.</p>
+
+<p>10. The final report must include a <span class="dropzone" data-answer="bibliography"></span>.</p>
+</div>
+
+<button class="check-btn" onclick="checkAnswers()">Check answers</button>
+<button class="reset-btn" onclick="resetExercise()">Try again</button>
+
+</div>
+
+<script>
+let draggedWord = null;
+
+document.querySelectorAll('.word').forEach(word => {
+  word.addEventListener('dragstart', () => {
+    draggedWord = word;
+  });
+});
+
+document.querySelectorAll('.dropzone').forEach(zone => {
+  zone.addEventListener('dragover', e => e.preventDefault());
+
+  zone.addEventListener('drop', () => {
+    if (zone.children.length === 0) {
+      zone.appendChild(draggedWord);
+    }
+  });
+});
+
+function checkAnswers() {
+  document.querySelectorAll('.dropzone').forEach(zone => {
+    const answer = zone.dataset.answer;
+    const word = zone.querySelector('.word');
+
+    zone.classList.remove('correct', 'incorrect');
+
+    if (word && word.dataset.word === answer) {
+      zone.classList.add('correct');
+    } else {
+      zone.classList.add('incorrect');
+    }
+  });
+}
+
+function resetExercise() {
+  document.querySelectorAll('.dropzone').forEach(zone => {
+    zone.classList.remove('correct', 'incorrect');
+    if (zone.firstChild) {
+      document.getElementById('wordBank').appendChild(zone.firstChild);
+    }
+  });
+}
+</script>
+</body>
+</html>
